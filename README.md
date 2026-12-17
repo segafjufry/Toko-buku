@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CV. Atanah Graha Baru
 
-## Getting Started
+Website company profile untuk **CV. Atanah Graha Baru** — penerbit resmi di Indonesia untuk buku pelajaran bahasa Arab *Al Arabiyah Baina Yadai Auladina* (العربية بين يدي أولادنا).
 
-First, run the development server:
+🌐 **Tersedia dalam dua bahasa:** Indonesia (`/`) dan Arab (`/ar`)
+
+---
+
+## Fitur
+
+- Halaman utama dengan katalog 12 jilid buku
+- Detail setiap jilid dengan deskripsi dan topik pembelajaran
+- Blog artikel (Indonesia & Arab terpisah)
+- Form kontak terintegrasi WhatsApp
+- Bilingual penuh — Indonesia & Arab (RTL)
+- Language switcher yang context-aware (mempertahankan halaman yang setara)
+- Static export — siap deploy ke Vercel, Netlify, atau hosting statis manapun
+
+---
+
+## Struktur Halaman
+
+| Route | Deskripsi |
+|---|---|
+| `/` | Beranda Indonesia |
+| `/tentang` | Tentang perusahaan |
+| `/buku/[slug]` | Detail jilid buku (Indonesia) |
+| `/blog` | Daftar artikel blog (Indonesia) |
+| `/blog/[slug]` | Artikel blog (Indonesia) |
+| `/ar` | Beranda Arab |
+| `/ar/buku/[slug]` | Detail jilid buku (Arab) |
+| `/ar/blog` | Daftar artikel blog (Arab) |
+| `/ar/blog/[slug]` | Artikel blog (Arab) |
+
+---
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, Static Export)
+- **UI:** React 19
+- **Konten blog:** MDX via `next-mdx-remote`
+- **Styling:** CSS global (tanpa framework)
+- **Bahasa:** JavaScript
+
+---
+
+## Memulai
+
+### 1. Install dependensi
+
+```bash
+npm install
+```
+
+### 2. Konfigurasi environment
+
+Salin file contoh dan isi nomor WhatsApp:
+
+```bash
+cp .env.example .env.local
+```
+
+Buka `.env.local` dan isi:
+
+```env
+NEXT_PUBLIC_WA_NUMBER=6281234567890
+```
+
+Format: kode negara + nomor tanpa `+` atau spasi. Contoh Indonesia: `62` + `081234567890` = `6281234567890`.
+
+### 3. Jalankan development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build & Deploy
 
-## Learn More
+### Build static
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Menghasilkan folder `out/` yang siap di-deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Preview lokal hasil build
 
-## Deploy on Vercel
+```bash
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Deploy ke Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hubungkan repository ini ke [Vercel](https://vercel.com) dan tambahkan environment variable `NEXT_PUBLIC_WA_NUMBER` di dashboard Vercel.
+
+---
+
+## Menambah Konten
+
+### Artikel blog — Indonesia
+
+Buat file `.mdx` baru di `data/blog/`:
+
+```md
+---
+title: "Judul Artikel"
+date: "2025-01-01"
+excerpt: "Ringkasan singkat artikel."
+category: "Kategori"
+cover: "/images/nama-gambar.jpg"
+---
+
+Konten artikel di sini...
+```
+
+### Artikel blog — Arab
+
+Buat file `.mdx` baru di `data/blog-ar/` dengan format yang sama. Gunakan slug ASCII untuk nama file (contoh: `tips-belajar-arab.mdx`), bukan huruf Arab.
+
+---
+
+## Konfigurasi Konten Buku
+
+Data 12 jilid buku ada di `data/books.js`. Setiap jilid berisi field dwibahasa:
+
+```js
+{
+  vol: 1,
+  slug: "jilid-1",
+  theme: "...",        // tema (Indonesia)
+  themeAr: "...",      // tema (Arab)
+  description: "...",  // deskripsi (Indonesia)
+  descriptionAr: "...",// deskripsi (Arab)
+  topics: [...],       // topik (Indonesia)
+  topicsAr: [...],     // topik (Arab)
+  // ...
+}
+```
+
+---
+
+## Variabel Environment
+
+| Variabel | Wajib | Keterangan |
+|---|---|---|
+| `NEXT_PUBLIC_WA_NUMBER` | Ya | Nomor WhatsApp tujuan form kontak (format internasional) |
+
+---
+
+## Lisensi
+
+Hak cipta © CV. Atanah Graha Baru. Seluruh hak dilindungi.
