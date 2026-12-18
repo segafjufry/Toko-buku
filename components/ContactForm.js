@@ -4,7 +4,7 @@ import { useState } from "react";
 
 // Set NEXT_PUBLIC_WA_NUMBER di file .env.local (format internasional, tanpa + atau spasi)
 // Contoh: NEXT_PUBLIC_WA_NUMBER=6281234567890
-const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || "6280000000000";
+const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || "6281210398771";
 
 const strings = {
   id: {

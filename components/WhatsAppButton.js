@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || "6282122086213";
+const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || "6281210398771";
 
 const messages = {
   id: "Assalamu'alaikum, saya ingin menanyakan informasi buku Al Arabiyah Baina Yadai Auladina.",
