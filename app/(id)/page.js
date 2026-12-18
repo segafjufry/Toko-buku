@@ -211,19 +211,19 @@ export default function HomePage() {
                 <span className="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                 </span>
-                <div><strong>Alamat</strong><span>[Isi alamat lengkap di sini]</span></div>
+                <div><strong>Alamat</strong><span>Malang, Jawa Timur</span></div>
               </div>
               <div className="contact-card">
                 <span className="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
                 </span>
-                <div><strong>Telepon / WhatsApp</strong><span>[Isi nomor telepon di sini]</span></div>
+                <div><strong>Telepon / WhatsApp</strong><span>+62 821 2208 6213</span></div>
               </div>
               <div className="contact-card">
                 <span className="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
                 </span>
-                <div><strong>Email</strong><span>[Isi email di sini]</span></div>
+                <div><strong>Email</strong><span>saggafjufry@gmail.com</span></div>
               </div>
             </div>
           </div>
